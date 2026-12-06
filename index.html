@@ -72,7 +72,7 @@ body{
 .sec .body{padding:0 16px 18px;display:none}
 .sec.open .body{display:block}
 .sec .ar{font-size:26px;color:#F8EFD2;margin:6px 0 12px;text-align:right}
-.sec .tr{font-size:13.5px;color:var(--gold2);line-height:1.7;font-style:italic;margin-bottom:9px}
+.sec .tr{font-size:13.5px;color:var(--gold2);line-height:1.7;font-style:italic;margin-bottom:9px;word-break:normal;overflow-wrap:normal;hyphens:none}
 .sec .fr{font-size:13.5px;color:var(--muted);line-height:1.65}
 .sec .lbl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(159,182,171,.75);margin:14px 0 4px}
 ul.clean{margin:8px 0 0;padding:0 0 0 18px}
@@ -129,7 +129,8 @@ nav.tabs button.active{background:rgba(201,162,39,.16);color:var(--gold2);box-sh
 .seg{display:flex;gap:4px;background:rgba(255,255,255,.06);border-radius:11px;padding:3px}
 .seg button{background:none;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:9px;cursor:pointer}
 .seg button.on{background:var(--gold);color:#10261D}
-.link-danger{background:none;border:0;color:#C56A5A;font-family:inherit;font-size:13px;padding:14px 0;cursor:pointer}
+.link-danger{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.07);color:#C56A5A;font-family:inherit;font-size:13px;padding:12px 0;cursor:pointer}
+.appname{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:3px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(10px);background:#12473A;border:1px solid rgba(201,162,39,.35);color:var(--cream);font-size:12.5px;padding:10px 16px;border-radius:22px;opacity:0;pointer-events:none;transition:.25s;z-index:70;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .rem-strip{display:flex;align-items:center;gap:8px;border:1px dashed rgba(201,162,39,.42);background:rgba(201,162,39,.08);color:#E4C766;font-size:12.5px;padding:9px 13px;border-radius:14px;margin-bottom:12px}
@@ -147,6 +148,7 @@ nav.tabs button.active{background:rgba(201,162,39,.16);color:var(--gold2);box-sh
 <div class="wrap">
   <header class="top">
     <div>
+      <div class="appname">Chamsoudine</div>
       <div class="salam">As-salāmu ʿalaykum</div>
       <div class="dt" id="dateLabel"></div>
     </div>
@@ -718,8 +720,8 @@ save();
     var sec=document.createElement('div');
     sec.className='sec open';
     sec.innerHTML='<button type="button"><span>Écouter et répéter</span><span class="plus">+</span></button><div class="body">'+
-      player('auF','Salāt al-Fātih','20 secondes · une fois, posément')+
-      player('auJ','Jawharat al-Kamāl','57 secondes · une fois, posément')+
+      player('auF','Salāt al-Fātih','20 secondes · une fois, posément',F)+
+      player('auJ','Jawharat al-Kamāl','57 secondes · une fois, posément',J)+
       '<div class="rm-note">Ralentissez à 0,6× pour suivre les syllabes, puis revenez à 1×. Enregistrements issus d’archives publiques ; l’arabe écrit fait foi.</div>'+
       '</div>';
     var anchor=v.children[2]||null;
